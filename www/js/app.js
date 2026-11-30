@@ -2,6 +2,113 @@ const App = {
   currentPage: 'home',
   textSize: 'standard',
 
+  quizzes: {
+    0: [
+      {
+        question: 'What is the main goal of cybersecurity?',
+        options: ['Protect devices, accounts and information', 'Make devices look attractive', 'Increase screen brightness', 'Delete all applications'],
+        answer: 0,
+        explanation: 'Cybersecurity protects devices, networks, accounts and information from digital threats.'
+      },
+      {
+        question: 'Why are software updates important?',
+        options: ['They remove every file', 'They can fix security weaknesses', 'They stop all internet access', 'They share your password'],
+        answer: 1,
+        explanation: 'Updates often include important security fixes and improvements.'
+      },
+      {
+        question: 'What should you do with an unexpected suspicious link?',
+        options: ['Open it immediately', 'Forward it to everyone', 'Verify the sender before opening it', 'Enter your password'],
+        answer: 2,
+        explanation: 'Check unexpected links carefully and avoid opening suspicious ones.'
+      },
+      {
+        question: 'What does multi-factor authentication provide?',
+        options: ['An extra identity verification step', 'A faster internet connection', 'More phone storage', 'A new email address'],
+        answer: 0,
+        explanation: 'Multi-factor authentication adds another verification step to help protect an account.'
+      }
+    ],
+    1: [
+      {
+        question: 'What does digital privacy concern?',
+        options: ['Screen brightness', 'How personal information is collected and shared', 'Phone colour', 'Battery temperature'],
+        answer: 1,
+        explanation: 'Digital privacy is about managing how personal information is collected, used and shared.'
+      },
+      {
+        question: 'Which information should you keep secret?',
+        options: ['A public news article', 'A favourite colour', 'Your password and verification codes', 'A public weather report'],
+        answer: 2,
+        explanation: 'Never share passwords or one-time verification codes with other people.'
+      },
+      {
+        question: 'What do privacy settings help you control?',
+        options: ['Who can see certain personal information', 'The weather', 'Your phone battery size', 'Internet cables'],
+        answer: 0,
+        explanation: 'Privacy settings help you manage who can access or view information on an account or service.'
+      },
+      {
+        question: 'An app requests access to your location. What should you do?',
+        options: ['Always allow it', 'Check whether the permission is necessary', 'Share your password too', 'Disable your device security'],
+        answer: 1,
+        explanation: 'Review app permissions and allow only access that is needed for the app to work.'
+      }
+    ],
+    2: [
+      {
+        question: 'When is cybersecurity testing ethical?',
+        options: ['Whenever you want', 'When you have proper authorization', 'When nobody is watching', 'When a system looks interesting'],
+        answer: 1,
+        explanation: 'Security testing must be performed with permission from the system owner.'
+      },
+      {
+        question: 'What does the scope of an authorized security test define?',
+        options: ['The systems and activities permitted', 'The tester’s favourite apps', 'The internet speed', 'The device wallpaper'],
+        answer: 0,
+        explanation: 'The scope sets clear boundaries for what the tester is allowed to examine.'
+      },
+      {
+        question: 'What should you do after discovering a security weakness?',
+        options: ['Publish private information', 'Exploit it without permission', 'Report it responsibly to the owner', 'Ignore all safety rules'],
+        answer: 2,
+        explanation: 'Responsible reporting helps the owner understand and address the weakness safely.'
+      },
+      {
+        question: 'What should you avoid during an authorized test?',
+        options: ['Following the agreed scope', 'Keeping clear notes', 'Respecting privacy', 'Accessing data outside your permission'],
+        answer: 3,
+        explanation: 'Stay within the agreed authorization and do not access information you are not permitted to see.'
+      }
+    ],
+    3: [
+      {
+        question: 'What is encryption?',
+        options: ['Deleting a device', 'Encoding information to help protect it', 'Increasing screen size', 'Creating a username'],
+        answer: 1,
+        explanation: 'Encryption transforms information into a protected form that can be read only with the appropriate key.'
+      },
+      {
+        question: 'What does authentication do?',
+        options: ['Verifies identity', 'Changes screen colour', 'Measures internet speed', 'Deletes old messages'],
+        answer: 0,
+        explanation: 'Authentication checks that a person or system is who or what it claims to be.'
+      },
+      {
+        question: 'What is a firewall used for?',
+        options: ['Charging a phone', 'Editing photos', 'Filtering network traffic', 'Storing music'],
+        answer: 2,
+        explanation: 'A firewall monitors and filters network traffic according to security rules.'
+      },
+      {
+        question: 'What is a vulnerability?',
+        options: ['A strong password', 'A software update', 'A backup copy', 'A weakness that may affect security'],
+        answer: 3,
+        explanation: 'A vulnerability is a weakness in a system that could affect its security.'
+      }
+    ]
+  },
+
   pages: {
     device: {
       title: 'Device Protection',
@@ -222,6 +329,11 @@ const App = {
         <p>${this.escape(item.detail)}</p>
       </section>
 
+      ${pageName === 'learning' && this.quizzes[index] ? `
+        <button class="back-button" data-quiz-start="${pageName}:${index}">
+          Start Knowledge Check
+        </button>
+      ` : ''}
       <button class="back-button" data-back="${pageName}">
         ← Back to ${this.escape(page.title)}
       </button>
@@ -230,6 +342,101 @@ const App = {
     this.currentPage = pageName;
     this.updateNavigation();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  startQuiz(pageName, index) {
+    this.quizState = {
+      pageName,
+      index,
+      questionIndex: 0,
+      score: 0,
+      answered: false
+    };
+    this.renderQuiz();
+  },
+
+  renderQuiz() {
+    const state = this.quizState;
+    if (!state) return;
+
+    const questions = this.quizzes[state.index];
+    const item = this.pages[state.pageName].items[state.index];
+    const main = document.querySelector('main');
+
+    if (state.questionIndex >= questions.length) {
+      main.innerHTML = `
+        <section class="welcome">
+          <p class="eyebrow">KNOWLEDGE CHECK COMPLETE</p>
+          <h2>${this.escape(item.title)}</h2>
+          <p class="subtitle">Your score: ${state.score} / ${questions.length}</p>
+        </section>
+        <section class="status-card">
+          <div class="shield">✓</div>
+          <h3>${state.score === questions.length ? 'Excellent work!' : 'Good effort!'}</h3>
+          <p>Review the lesson and try again to improve your score.</p>
+        </section>
+        <button class="back-button" data-quiz-retry>Try Again</button>
+        <button class="back-button" data-quiz-back>Back to Lesson</button>
+      `;
+    } else {
+      const question = questions[state.questionIndex];
+      main.innerHTML = `
+        <section class="welcome">
+          <p class="eyebrow">SECURITY LEARNING · KNOWLEDGE CHECK</p>
+          <h2>${this.escape(item.title)}</h2>
+          <p class="subtitle">Question ${state.questionIndex + 1} of ${questions.length}</p>
+        </section>
+        <section class="status-card">
+          <h3>${this.escape(question.question)}</h3>
+          <div class="page-items">
+            ${question.options.map((option, index) => `
+              <button class="tool-card" data-quiz-answer="${index}" ${state.answered ? 'disabled' : ''}>
+                <strong>${String.fromCharCode(65 + index)}. ${this.escape(option)}</strong>
+              </button>
+            `).join('')}
+          </div>
+          ${state.answered ? `
+            <p><strong>${state.selectedAnswer === question.answer ? 'Correct!' : 'Not quite.'}</strong></p>
+            <p>${this.escape(question.explanation)}</p>
+            <button class="back-button" data-quiz-next>Next Question</button>
+          ` : ''}
+        </section>
+        <button class="back-button" data-quiz-back>Back to Lesson</button>
+      `;
+    }
+
+    this.currentPage = state.pageName;
+    this.updateNavigation();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  answerQuiz(answerIndex) {
+    const state = this.quizState;
+    if (!state || state.answered) return;
+
+    const question = this.quizzes[state.index][state.questionIndex];
+    state.selectedAnswer = answerIndex;
+    state.answered = true;
+
+    if (answerIndex === question.answer) {
+      state.score++;
+    }
+
+    this.renderQuiz();
+  },
+
+  nextQuizQuestion() {
+    if (!this.quizState || !this.quizState.answered) return;
+
+    this.quizState.questionIndex++;
+    this.quizState.answered = false;
+    this.quizState.selectedAnswer = null;
+    this.renderQuiz();
+  },
+
+  retryQuiz() {
+    if (!this.quizState) return;
+    this.startQuiz(this.quizState.pageName, this.quizState.index);
   },
 
   showSettings(main) {
@@ -341,6 +548,36 @@ const App = {
     this.applyPreferences();
 
     document.addEventListener('click', event => {
+      const startButton = event.target.closest('[data-quiz-start]');
+      if (startButton) {
+        const [page, index] = startButton.dataset.quizStart.split(':');
+        this.startQuiz(page, Number(index));
+        return;
+      }
+
+      const answerButton = event.target.closest('[data-quiz-answer]');
+      if (answerButton) {
+        this.answerQuiz(Number(answerButton.dataset.quizAnswer));
+        return;
+      }
+
+      if (event.target.closest('[data-quiz-next]')) {
+        this.nextQuizQuestion();
+        return;
+      }
+
+      if (event.target.closest('[data-quiz-retry]')) {
+        this.retryQuiz();
+        return;
+      }
+
+      if (event.target.closest('[data-quiz-back]')) {
+        if (this.quizState) {
+          this.showLesson(this.quizState.pageName, this.quizState.index);
+        }
+        return;
+      }
+
       const pageButton = event.target.closest('[data-page]');
       if (pageButton) {
         this.open(pageButton.dataset.page);
