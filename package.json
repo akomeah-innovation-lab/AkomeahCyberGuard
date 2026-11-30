@@ -1,0 +1,19 @@
+{
+  "name": "akomeahcyberguard",
+  "version": "1.0.0",
+  "description": "Akomeah CyberGuard - Digital safety and cybersecurity awareness platform",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "node --check www/js/app.js"
+  },
+  "keywords": [],
+  "author": "Akomeah Innovation Lab",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  }
+}

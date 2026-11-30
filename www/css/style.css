@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #07111f;
+  --surface: #101e30;
+  --surface2: #14263b;
+  --blue: #168cff;
+  --cyan: #19d5e8;
+  --text: #f2f7ff;
+  --muted: #8ea2ba;
+  --border: rgba(255,255,255,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  padding-bottom: 100px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,17,31,.96);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg,var(--blue),var(--cyan));
+  color: #041321;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand h1 {
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.profile-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px 19px;
+}
+
+.welcome {
+  margin: 15px 0 28px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.welcome h2 {
+  font-size: clamp(30px,8vw,43px);
+  line-height: 1.2;
+  margin: 14px 0;
+  letter-spacing: -1.5px;
+}
+
+.welcome h2 span {
+  color: var(--cyan);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-card {
+  padding: 23px;
+  border: 1px solid rgba(25,213,232,.2);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(22,140,255,.2),transparent 40%),
+    linear-gradient(145deg,#132942,#0d192a);
+}
+
+.status-top,.status-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-label {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.status-dot {
+  color: #37dfaa;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.shield {
+  width: 65px;
+  height: 65px;
+  margin: 28px auto 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: rgba(25,213,232,.12);
+  border: 1px solid rgba(25,213,232,.3);
+  color: var(--cyan);
+  font-size: 45px;
+}
+
+.status-card h3 {
+  text-align: center;
+  font-size: 20px;
+}
+
+.status-card > p {
+  text-align: center;
+  margin: 9px 0 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-footer {
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.status-footer strong {
+  color: var(--cyan);
+}
+
+.section-heading {
+  margin: 32px 0 17px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  margin-top: 8px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+
+.tool-card {
+  position: relative;
+  min-height: 155px;
+  text-align: left;
+  padding: 17px;
+  border-radius: 17px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.tool-card:active {
+  transform: scale(.97);
+  background: var(--surface2);
+}
+
+.tool-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: rgba(22,140,255,.13);
+  color: var(--cyan);
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.tool-card strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.tool-card small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.arrow {
+  position: absolute;
+  right: 15px;
+  top: 17px;
+  color: var(--cyan);
+}
+
+.bottom-banner {
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 17px;
+  background: linear-gradient(120deg,#12345a,#102438);
+  border: 1px solid var(--border);
+}
+
+.bottom-banner h3 {
+  margin: 12px 0 7px;
+  font-size: 17px;
+}
+
+.bottom-banner p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px calc(13px + env(safe-area-inset-bottom));
+  background: #0c1929;
+  border-top: 1px solid var(--border);
+  z-index: 10;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.nav-item span {
+  font-size: 10px;
+}
+
+.nav-item.active {
+  color: var(--cyan);
+}
+
+@media (max-width: 350px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Internal application pages */
+
+.page-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 13px;
+}
+
+.page-items .tool-card {
+  min-height: 120px;
+  cursor: default;
+}
+
+.back-button {
+  margin-top: 25px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(25,213,232,.25);
+  border-radius: 13px;
+  background: var(--surface2);
+  color: var(--cyan);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-button:active {
+  transform: scale(.98);
+}
+
+/* Refined Akomeah CyberGuard branding */
+
+.brand h1 {
+  text-transform: none;
+  letter-spacing: 1.5px;
+}
+
+.brand span {
+  text-transform: none;
+  letter-spacing: 2px;
+}
